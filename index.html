@@ -30,6 +30,8 @@
             --bk-b: #06b6d4;
             --ig-a: #4ade80;   /* guardian green — Inkfall Guardians */
             --ig-b: #312e81;   /* ink indigo */
+            --ip-a: #ff8fb1;   /* lantern pink — Inkfall Patrol */
+            --ip-b: #3b2a6b;   /* night violet */
         }
 
         html { scroll-behavior: smooth; }
@@ -178,6 +180,22 @@
         .game-card.ig .game-icon-placeholder { background: linear-gradient(135deg, var(--ig-b), var(--ig-a)); }
         .game-card.ig .game-tag { color: var(--ig-a); background: rgba(74,222,128,0.12); }
         .game-card.ig .btn-store { background: var(--ig-a); }
+
+        .game-card.ip { border-color: rgba(255,143,177,0.2); }
+        .game-card.ip .game-mood { background: linear-gradient(160deg, rgba(255,143,177,0.16), rgba(59,42,107,0.24)); }
+        .game-card.ip .game-icon-placeholder { background: linear-gradient(135deg, var(--ip-b), var(--ip-a)); }
+        .game-card.ip .game-tag { color: var(--ip-a); background: rgba(255,143,177,0.12); }
+
+        .soon-badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #0b0f1a;
+            background: linear-gradient(135deg, #ffd166, #ff8fb1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+        }
 
         .game-mood::after {
             content: '';
@@ -555,6 +573,31 @@
                     </a> -->
                     <a href="./inkfall-guardians/privacy-policy.html" class="btn btn-ghost">Privacy Policy</a>
                     <a href="./inkfall-guardians/support.html" class="btn btn-ghost">Support</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inkfall Patrol (coming soon) -->
+        <div class="game-card ip">
+            <div class="game-mood">
+                <img class="game-icon" src="./assets/images/InkfallPatrol_Logo.png" alt="Inkfall Patrol icon"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="game-icon-placeholder" style="display:none;">IP</div>
+            </div>
+            <div class="game-body">
+                <div class="game-meta">
+                    <span class="soon-badge">Coming Soon</span>
+                    <span class="game-tag">Action · Survivors</span>
+                    <span class="platform-badge">iOS</span>
+                    <span class="platform-badge">Android</span>
+                </div>
+                <h2 class="game-title">Inkfall Patrol</h2>
+                <p class="game-desc">
+                    An anime survivors-style action game. A forbidden book has fallen open, and its ink has come alive as Ink Spirits that flood a floating academy every night. Drag to move while your Guardian attacks on her own, survive 10 minutes of a growing horde, and pick 1 of 3 cards each level to power up weapons, call companions, and unlock team-up ultimates. Twelve Guardians, five maps, and a boss waiting at the end of every patrol.
+                </p>
+                <div class="game-links">
+                    <a href="./inkfall-patrol/privacy-policy.html" class="btn btn-ghost">Privacy Policy</a>
+                    <a href="./inkfall-patrol/support.html" class="btn btn-ghost">Support</a>
                 </div>
             </div>
         </div>

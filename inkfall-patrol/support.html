@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Inkfall Patrol</title>
+    <style>
+        :root {
+            --bg: #0e0b1f;            /* night ink */
+            --card-bg: #17132e;
+            --panel: #1f1a3d;
+            --border: rgba(255, 143, 177, 0.22);
+            --accent: #ff8fb1;        /* lantern pink */
+            --accent-gold: #ffd166;   /* starlight gold */
+            --text-main: #f4f0ff;
+            --text-dim: #a59fc4;
+            --text-faint: #6f6a92;
+            --warning: #ff6b8b;       /* ink-creature red */
+        }
+        body {
+            font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem 1rem;
+            background-image:
+                radial-gradient(circle at top, rgba(255, 143, 177, 0.08), transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.07), transparent 55%);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 0 35px rgba(255, 143, 177, 0.1), inset 0 0 15px rgba(255, 143, 177, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        /* Language switcher */
+        .lang-selector-wrapper {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 1rem;
+        }
+        .lang-scroll-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .lang-btn {
+            background: var(--panel);
+            color: var(--text-dim);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #0e0b1f;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 22%;
+            border: 2px solid rgba(255, 143, 177, 0.3);
+            box-shadow: 0 0 18px rgba(255, 143, 177, 0.18);
+        }
+        .app-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        h1 { text-align: center; font-weight: 900; font-size: 2.2rem; margin: 0; letter-spacing: 1px; color: #fff; }
+        h2 { color: var(--accent-gold); margin-top: 2.5rem; font-size: 1.3rem; letter-spacing: 0.5px; border-bottom: 1.5px dashed rgba(255, 209, 102, 0.25); padding-bottom: 0.35rem; }
+        h3 { color: var(--accent); margin-top: 1.75rem; font-size: 1.1rem; border-left: 3px solid var(--accent); padding-left: 12px; font-weight: bold; }
+        p, li { color: var(--text-dim); font-size: 0.95rem; }
+        strong { color: var(--text-main); }
+        a { color: var(--accent); }
+        .updated { text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-top: 0.5rem; font-weight: bold; }
+        .contact-box {
+            background: var(--panel);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 143, 177, 0.12);
+            border-left: 4px solid var(--accent);
+        }
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.6rem; }
+        .highlight { color: var(--accent); font-weight: 600; }
+        .warning { color: var(--warning); font-weight: 600; }
+        footer { text-align: center; margin-top: 4.5rem; color: var(--text-faint); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 1.5rem; font-weight: 500; }
+
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="lang-selector-wrapper">
+            <div class="lang-scroll-container">
+                <button class="lang-btn active" data-lang="en" onclick="switchLanguage('en')">English</button>
+                <button class="lang-btn" data-lang="vi" onclick="switchLanguage('vi')">Tiếng Việt</button>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="app-icon">
+                <img src="../assets/images/InkfallPatrol_Logo.png" alt="Inkfall Patrol icon">
+            </div>
+            <div class="app-name">Inkfall Patrol</div>
+        </div>
+
+        <!-- ENGLISH CONTENT -->
+        <div id="content-en" class="lang-content active">
+            <h1>Support Center</h1>
+            <p class="updated">Latest Update: December 2, 2026</p>
+            <p>Welcome to the <strong>Inkfall Patrol</strong> support page. Inkfall Patrol is an anime survivors-style action game: a forbidden book has fallen open at an academy on a flying island, and its ink has come alive as Ink Spirits. You walk the night patrol as one of the Guardians and try to survive until the boss falls. If you run into a technical issue or need help with the game, you are in the right place.</p>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+
+            <h3>Q: How do I play?</h3>
+            <p>A: Drag anywhere on the screen to move; your Guardian attacks on her own. On a computer, use <span class="highlight">WASD</span> or the <span class="highlight">arrow keys</span>. Defeated enemies drop Spirit Gems. Collect them to level up, and each level up lets you pick 1 of 3 cards: power up a weapon, add a passive skill, call another Guardian to your side, or set out a helper such as a Watch Lantern or a Wind Chime.</p>
+
+            <h3>Q: How long is a run, and how do I win?</h3>
+            <p>A: Each run lasts 10 minutes, and the horde grows faster and tougher as the clock runs. A mini-boss appears at 5:00 and the chapter boss at 10:00. <span class="highlight">Defeat the chapter boss to win the map.</span></p>
+
+            <h3>Q: How do I unlock new Guardians and maps?</h3>
+            <p>A: Win a map to unlock the next map and new Guardians. There are 12 Guardians and 5 maps: Sakura Courtyard, Forbidden Library, Mirror Lake, Clock Tower, and The Final Page.</p>
+
+            <h3>Q: What are ultimates and team-up moves?</h3>
+            <p>A: Max out your Guardian's weapon to unlock her ultimate. If the right partner is fighting beside you, the ultimate becomes a combined team-up attack. There are 8 team-up moves; the Guardian selection screen shows each Guardian's partners.</p>
+
+            <h3>Q: How is my progress saved?</h3>
+            <p>A: Unlocks, records, and settings are saved automatically on your device after each run. A run in progress is not saved, so if you close the game in the middle of a run, that run is lost. <span class="warning">Warning:</span> there is no cloud save. Uninstalling the game or clearing its data erases your progress.</p>
+
+            <h3>Q: Can I play without an internet connection?</h3>
+            <p>A: Yes. The mobile version is fully playable offline. An internet connection is needed only to buy a tip.</p>
+
+            <h3>Q: Are there ads or purchases?</h3>
+            <p>A: There are no ads. The mobile version has three optional tips in <span class="highlight">Settings → Support the game</span>: A Cup of Warm Tea, A Dango Skewer, and A Bento for the Squad. They are just a way to say thank you. They unlock nothing, give no advantage, and can be bought as many times as you like. Because tips unlock nothing, there is nothing to restore on a new device.</p>
+
+            <h3>Q: I was charged for a tip, but I saw no thank-you message.</h3>
+            <p>A: Some payments, such as cash or bank payments on Google Play, stay pending for a while. The game then shows "Your payment is pending". The store completes the payment later, and you do not need to do anything. For refunds, please contact Apple or Google, since they handle all payments.</p>
+
+            <h2>Contact Us</h2>
+            <div class="contact-box">
+                <p>If you find a bug, face a technical issue, or have a suggestion, please reach out:</p>
+                <ul>
+                    <li><strong>Email Support:</strong> <span class="highlight">nghiadoan2901@gmail.com</span></li>
+                    <li><strong>Response Time:</strong> Within 24-48 business hours</li>
+                    <li><strong>Helpful details:</strong> your device model, OS version, and what you were doing when the problem happened</li>
+                </ul>
+            </div>
+
+            <h2>Helpful Tips</h2>
+            <ul>
+                <li><strong>Keep moving:</strong> the horde closes in from every side. Circle around the crowd instead of running in a straight line, and sweep up gems as you go.</li>
+                <li><strong>Plan your team-up:</strong> pick a Guardian whose partner you can call in with level-up cards, then max out your weapon to turn your ultimate into a team-up move.</li>
+                <li><strong>Turn off damage numbers</strong> in Settings if the screen feels too busy.</li>
+                <li><strong>Foldable phones:</strong> when the phone is unfolded, the menus keep every button away from the fold. Folding or unfolding the phone during a run pauses the game.</li>
+            </ul>
+
+            <h2>Technical Information</h2>
+            <ul>
+                <li><strong>Platforms:</strong> iPhone, iPad, and Android phones and tablets, including foldable phones. Played in landscape. A web version is also available in desktop and mobile browsers.</li>
+                <li><strong>Languages:</strong> English and Vietnamese.</li>
+                <li><strong>Minimum OS version:</strong> see the game's page on the App Store or Google Play.</li>
+                <li><strong>Privacy Policy:</strong> <a href="privacy-policy.html">View here</a></li>
+            </ul>
+        </div>
+
+        <!-- VIETNAMESE CONTENT -->
+        <div id="content-vi" class="lang-content">
+            <h1>Trung Tâm Hỗ Trợ</h1>
+            <p class="updated">Cập nhật mới nhất: Ngày 2 tháng 12 năm 2026</p>
+            <p>Chào mừng bạn đến với trang hỗ trợ của <strong>Inkfall Patrol</strong> (Hộ Vệ Đêm Mực: Tuần Tra). Đây là game hành động sinh tồn phong cách anime: một cuốn sách cấm bị mở ra ở học viện trên đảo bay, và mực trong đó sống dậy thành Mặc Linh. Bạn vào vai một Hộ Vệ đi tuần đêm và cố sống sót cho tới khi hạ được trùm. Nếu bạn gặp sự cố kỹ thuật hoặc cần trợ giúp về trò chơi, bạn đã đến đúng nơi.</p>
+
+            <h2>Câu Hỏi Thường Gặp (FAQ)</h2>
+
+            <h3>Q: Chơi như thế nào?</h3>
+            <p>A: Kéo ở bất kỳ đâu trên màn hình để di chuyển; Hộ Vệ tự tấn công. Trên máy tính, dùng <span class="highlight">WASD</span> hoặc <span class="highlight">phím mũi tên</span>. Quái bị hạ rơi Ngọc Linh. Nhặt ngọc để lên cấp, và mỗi lần lên cấp bạn chọn 1 trong 3 thẻ: nâng vũ khí, thêm kỹ năng bị động, gọi Hộ Vệ khác vào đội, hoặc đặt hộ vệ phụ như Đèn Lồng Canh hay Chuông Gió.</p>
+
+            <h3>Q: Một lượt chơi dài bao lâu, và làm sao để thắng?</h3>
+            <p>A: Mỗi lượt kéo dài 10 phút, bầy quái càng lúc càng đông và càng mạnh. Phút 5:00 có trùm nhỏ, phút 10:00 có trùm chương. <span class="highlight">Hạ trùm chương là thắng bản đồ.</span></p>
+
+            <h3>Q: Làm sao để mở Hộ Vệ và bản đồ mới?</h3>
+            <p>A: Thắng một bản đồ để mở bản đồ kế tiếp và Hộ Vệ mới. Có 12 Hộ Vệ và 5 bản đồ: Sân Anh Đào, Thư Viện Cấm, Hồ Gương, Tháp Đồng Hồ và Trang Cuối.</p>
+
+            <h3>Q: Chiêu cuối và chiêu phối hợp là gì?</h3>
+            <p>A: Nâng vũ khí của Hộ Vệ lên tối đa để mở chiêu cuối. Nếu đúng bạn cặp đang chiến đấu cùng bạn, chiêu cuối sẽ thành đòn phối hợp của cả hai. Có 8 chiêu phối hợp; màn chọn Hộ Vệ ghi rõ bạn cặp của từng người.</p>
+
+            <h3>Q: Tiến trình của tôi được lưu như thế nào?</h3>
+            <p>A: Hộ Vệ và bản đồ đã mở, kỷ lục và cài đặt được lưu tự động trên thiết bị sau mỗi lượt. Lượt đang chơi dở không được lưu, nên nếu bạn tắt game giữa chừng thì lượt đó sẽ mất. <span class="warning">Lưu ý:</span> trò chơi không lưu lên đám mây. Gỡ trò chơi hoặc xóa dữ liệu của nó sẽ làm mất tiến trình.</p>
+
+            <h3>Q: Tôi có thể chơi khi không có kết nối Internet không?</h3>
+            <p>A: Có. Bản di động chơi được trọn vẹn khi ngoại tuyến. Chỉ cần Internet khi bạn mua gói ủng hộ.</p>
+
+            <h3>Q: Trò chơi có quảng cáo hay mua hàng không?</h3>
+            <p>A: Không có quảng cáo. Bản di động có ba gói ủng hộ tùy chọn trong <span class="highlight">Cài đặt → Ủng hộ game</span>: Một tách trà nóng, Một xiên dango và Hộp bento cho cả đội. Đây chỉ là cách để nói lời cảm ơn: các gói không mở khóa gì, không mang lại lợi thế, và mua bao nhiêu lần cũng được. Vì không mở khóa gì nên khi đổi máy cũng không có gì cần khôi phục.</p>
+
+            <h3>Q: Tôi đã bị trừ tiền nhưng không thấy lời cảm ơn.</h3>
+            <p>A: Một số cách thanh toán, như trả tiền mặt hoặc qua ngân hàng trên Google Play, sẽ ở trạng thái chờ một thời gian. Khi đó game hiện "Thanh toán đang chờ xử lý". Cửa hàng sẽ tự hoàn tất sau, bạn không cần làm gì thêm. Nếu muốn hoàn tiền, vui lòng liên hệ Apple hoặc Google, vì họ xử lý mọi khoản thanh toán.</p>
+
+            <h2>Liên Hệ Với Chúng Tôi</h2>
+            <div class="contact-box">
+                <p>Nếu bạn phát hiện lỗi, gặp sự cố kỹ thuật hoặc có góp ý, vui lòng liên hệ:</p>
+                <ul>
+                    <li><strong>Email hỗ trợ:</strong> <span class="highlight">nghiadoan2901@gmail.com</span></li>
+                    <li><strong>Thời gian phản hồi:</strong> Trong vòng 24-48 giờ làm việc</li>
+                    <li><strong>Thông tin nên gửi kèm:</strong> mẫu máy, phiên bản hệ điều hành, và bạn đang làm gì khi lỗi xảy ra</li>
+                </ul>
+            </div>
+
+            <h2>Mẹo Chơi Hữu Ích</h2>
+            <ul>
+                <li><strong>Luôn di chuyển:</strong> bầy quái ập tới từ mọi phía. Hãy chạy vòng quanh đám đông thay vì chạy thẳng một hướng, và tiện đường nhặt ngọc.</li>
+                <li><strong>Tính trước chiêu phối hợp:</strong> chọn Hộ Vệ có bạn cặp mà bạn có thể gọi vào đội bằng thẻ lên cấp, rồi nâng vũ khí tối đa để chiêu cuối thành đòn phối hợp.</li>
+                <li><strong>Tắt số sát thương</strong> trong Cài đặt nếu thấy màn hình quá rối.</li>
+                <li><strong>Điện thoại gập:</strong> khi mở máy ra, các nút trong menu đều nằm tránh nếp gập. Gập hoặc mở máy giữa trận sẽ tạm dừng game.</li>
+            </ul>
+
+            <h2>Thông Tin Kỹ Thuật</h2>
+            <ul>
+                <li><strong>Nền tảng:</strong> iPhone, iPad, điện thoại và máy tính bảng Android, kể cả điện thoại gập. Chơi ở màn hình ngang. Có cả bản web chơi trên trình duyệt máy tính và điện thoại.</li>
+                <li><strong>Ngôn ngữ:</strong> Tiếng Anh và tiếng Việt.</li>
+                <li><strong>Phiên bản hệ điều hành tối thiểu:</strong> xem trang của trò chơi trên App Store hoặc Google Play.</li>
+                <li><strong>Chính sách bảo mật:</strong> <a href="privacy-policy.html">Xem tại đây</a></li>
+            </ul>
+        </div>
+
+        <footer>
+            &copy; 2026 Inkfall Patrol. All Rights Reserved. Developed by D.H.N.
+        </footer>
+    </div>
+
+    <script>
+        function switchLanguage(langCode) {
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.lang === langCode);
+            });
+            document.querySelectorAll('.lang-content').forEach(function (content) {
+                content.classList.toggle('active', content.id === 'content-' + langCode);
+            });
+            document.documentElement.lang = langCode;
+        }
+
+        // Auto-detect browser language on load: Vietnamese if the browser prefers it, otherwise English
+        window.addEventListener('DOMContentLoaded', function () {
+            var userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            switchLanguage(userLang.indexOf('vi') === 0 ? 'vi' : 'en');
+        });
+    </script>
+</body>
+</html>

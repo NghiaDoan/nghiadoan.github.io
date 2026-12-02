@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Inkfall Patrol</title>
+    <style>
+        :root {
+            --bg: #0e0b1f;            /* night ink */
+            --card-bg: #17132e;
+            --panel: #1f1a3d;
+            --border: rgba(255, 143, 177, 0.22);
+            --accent: #ff8fb1;        /* lantern pink */
+            --accent-gold: #ffd166;   /* starlight gold */
+            --text-main: #f4f0ff;
+            --text-dim: #a59fc4;
+            --text-faint: #6f6a92;
+        }
+        body {
+            font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem 1rem;
+            background-image:
+                radial-gradient(circle at top, rgba(255, 143, 177, 0.08), transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.07), transparent 55%);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 0 35px rgba(255, 143, 177, 0.1), inset 0 0 15px rgba(255, 143, 177, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        /* Language switcher */
+        .lang-selector-wrapper {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 1rem;
+        }
+        .lang-scroll-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .lang-btn {
+            background: var(--panel);
+            color: var(--text-dim);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #0e0b1f;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 22%;
+            border: 2px solid rgba(255, 143, 177, 0.3);
+            box-shadow: 0 0 18px rgba(255, 143, 177, 0.18);
+        }
+        .app-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        h1 { text-align: center; font-weight: 900; font-size: 2.2rem; margin: 0; letter-spacing: 1px; color: #fff; }
+        h2 { color: var(--accent-gold); margin-top: 2.5rem; font-size: 1.3rem; letter-spacing: 0.5px; border-bottom: 1.5px dashed rgba(255, 209, 102, 0.25); padding-bottom: 0.35rem; }
+        p, li { color: var(--text-dim); font-size: 1rem; }
+        strong { color: var(--text-main); }
+        a { color: var(--accent); }
+        .updated { text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-top: 0.5rem; }
+        .highlight-box {
+            background: var(--panel);
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--accent);
+            color: var(--text-dim);
+        }
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        footer { text-align: center; margin-top: 4rem; color: var(--text-faint); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 1.5rem; }
+
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="lang-selector-wrapper">
+            <div class="lang-scroll-container">
+                <button class="lang-btn active" data-lang="en" onclick="switchLanguage('en')">English</button>
+                <button class="lang-btn" data-lang="vi" onclick="switchLanguage('vi')">Tiếng Việt</button>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="app-icon">
+                <img src="../assets/images/InkfallPatrol_Logo.png" alt="Inkfall Patrol icon">
+            </div>
+            <div class="app-name">Inkfall Patrol</div>
+        </div>
+
+        <!-- ENGLISH CONTENT -->
+        <div id="content-en" class="lang-content active">
+            <h1>Privacy Policy</h1>
+            <p class="updated">Latest Update: December 2, 2026</p>
+            <p>Your privacy is important to us. <strong>Inkfall Patrol</strong> is a free game with no ads. The mobile version offers three optional tips that support the developer. The web version has no ads and no purchases.</p>
+            <div class="highlight-box">
+                <strong>Summary:</strong> We, the developer, do not collect any personal information. The game needs no account, shows no ads, contains no analytics or tracking, and your progress stays on your device. Tips are paid through the App Store or Google Play, and we never see your payment details.
+            </div>
+
+            <h2>1. Information We Collect</h2>
+            <p>We (the developer) <strong>DO NOT</strong> collect, store, or share any of your personal information, such as your name, email address, or phone number. The game has no account system, no advertising, and no analytics or tracking of any kind.</p>
+
+            <h2>2. Data Stored on Your Device</h2>
+            <p>The game saves the following data locally on your device so that you can continue playing:</p>
+            <ul>
+                <li>Unlocked Guardians and maps, and the Guardian you last selected.</li>
+                <li>Your records, such as best survival time, most enemies defeated, and number of wins on each map.</li>
+                <li>Your settings: music and sound effects volume, damage numbers, and language.</li>
+            </ul>
+            <p>This data is never sent to us. It is deleted if you uninstall the game or clear its data. In the web version it is stored in your browser and is erased if you clear the site's data.</p>
+
+            <h2>3. Advertisements</h2>
+            <p>Inkfall Patrol shows <strong>no advertisements</strong> and contains no advertising SDK. The game does not use your device's advertising identifier and does not track you across apps or websites.</p>
+
+            <h2>4. In-App Purchases (Mobile Version Only)</h2>
+            <p>The mobile version offers three optional tips: <strong>A Cup of Warm Tea</strong>, <strong>A Dango Skewer</strong>, and <strong>A Bento for the Squad</strong>. Tips are a way to thank the developer. They unlock nothing and give no gameplay advantage, and they can be bought more than once.</p>
+            <p>Payment is handled entirely by the Apple App Store or Google Play. We never receive or store your payment details, and the game does not record which tips you have bought.</p>
+
+            <h2>5. Third-Party Service Providers</h2>
+            <p>The mobile version is distributed through the following stores, each with its own privacy policy:</p>
+            <ul>
+                <li>Apple App Store (distribution and purchases) — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+                <li>Google Play (distribution and purchases) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+            </ul>
+            <p>The web version is hosted on itch.io — <a href="https://itch.io/docs/legal/privacy-policy" target="_blank" rel="noopener">itch.io Privacy Policy</a>.</p>
+
+            <h2>6. Children's Privacy</h2>
+            <p>The game does not knowingly collect any personal information from anyone, including children. Because no personal data is collected, there is nothing to share or sell.</p>
+
+            <h2>7. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. You are advised to review this page periodically for any changes. Changes are effective when they are posted on this page.</p>
+
+            <h2>8. Contact Us</h2>
+            <p>If you have any questions or suggestions about this Privacy Policy, do not hesitate to contact us at: <strong>nghiadoan2901@gmail.com</strong></p>
+        </div>
+
+        <!-- VIETNAMESE CONTENT -->
+        <div id="content-vi" class="lang-content">
+            <h1>Chính Sách Bảo Mật</h1>
+            <p class="updated">Cập nhật mới nhất: Ngày 2 tháng 12 năm 2026</p>
+            <p>Quyền riêng tư của bạn rất quan trọng với chúng tôi. <strong>Inkfall Patrol</strong> (Hộ Vệ Đêm Mực: Tuần Tra) là trò chơi miễn phí, không có quảng cáo. Bản di động có ba gói ủng hộ tùy chọn dành cho nhà phát triển. Bản web không có quảng cáo và không có mua hàng.</p>
+            <div class="highlight-box">
+                <strong>Tóm tắt:</strong> Chúng tôi, nhà phát triển, không thu thập bất kỳ thông tin cá nhân nào. Trò chơi không cần tài khoản, không có quảng cáo, không có công cụ phân tích hay theo dõi, và tiến trình của bạn nằm trên thiết bị của bạn. Gói ủng hộ được thanh toán qua App Store hoặc Google Play, và chúng tôi không bao giờ thấy thông tin thanh toán của bạn.
+            </div>
+
+            <h2>1. Thông Tin Chúng Tôi Thu Thập</h2>
+            <p>Chúng tôi (nhà phát triển) <strong>KHÔNG</strong> thu thập, lưu trữ hay chia sẻ bất kỳ thông tin cá nhân nào của bạn, chẳng hạn như tên, địa chỉ email hoặc số điện thoại. Trò chơi không có hệ thống tài khoản, không có quảng cáo và không có bất kỳ công cụ phân tích hay theo dõi nào.</p>
+
+            <h2>2. Dữ Liệu Lưu Trên Thiết Bị Của Bạn</h2>
+            <p>Trò chơi lưu các dữ liệu sau ngay trên thiết bị để bạn chơi tiếp được:</p>
+            <ul>
+                <li>Các Hộ Vệ và bản đồ đã mở, và Hộ Vệ bạn chọn gần nhất.</li>
+                <li>Kỷ lục của bạn, như thời gian sống sót lâu nhất, số địch hạ nhiều nhất và số lần thắng ở mỗi bản đồ.</li>
+                <li>Cài đặt: âm lượng nhạc và hiệu ứng, hiện số sát thương, ngôn ngữ.</li>
+            </ul>
+            <p>Dữ liệu này không bao giờ được gửi cho chúng tôi. Nó sẽ bị xóa nếu bạn gỡ trò chơi hoặc xóa dữ liệu của trò chơi. Ở bản web, dữ liệu nằm trong trình duyệt và sẽ mất nếu bạn xóa dữ liệu của trang.</p>
+
+            <h2>3. Quảng Cáo</h2>
+            <p>Inkfall Patrol <strong>không hiển thị quảng cáo</strong> và không chứa SDK quảng cáo nào. Trò chơi không dùng mã định danh quảng cáo của thiết bị và không theo dõi bạn qua các ứng dụng hay trang web khác.</p>
+
+            <h2>4. Mua Trong Ứng Dụng (Chỉ Bản Di Động)</h2>
+            <p>Bản di động có ba gói ủng hộ tùy chọn: <strong>Một tách trà nóng</strong>, <strong>Một xiên dango</strong> và <strong>Hộp bento cho cả đội</strong>. Đây là cách để cảm ơn nhà phát triển. Các gói này không mở khóa gì, không mang lại lợi thế trong game, và có thể mua nhiều lần.</p>
+            <p>Việc thanh toán do Apple App Store hoặc Google Play xử lý hoàn toàn. Chúng tôi không bao giờ nhận hay lưu thông tin thanh toán của bạn, và trò chơi không ghi lại bạn đã mua gói nào.</p>
+
+            <h2>5. Nhà Cung Cấp Dịch Vụ Bên Thứ Ba</h2>
+            <p>Bản di động được phân phối qua các cửa hàng sau, mỗi bên có chính sách bảo mật riêng:</p>
+            <ul>
+                <li>Apple App Store (phân phối và mua hàng) — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Chính sách bảo mật của Apple</a></li>
+                <li>Google Play (phân phối và mua hàng) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách bảo mật của Google</a></li>
+            </ul>
+            <p>Bản web được đăng trên itch.io — <a href="https://itch.io/docs/legal/privacy-policy" target="_blank" rel="noopener">Chính sách bảo mật của itch.io</a>.</p>
+
+            <h2>6. Quyền Riêng Tư Của Trẻ Em</h2>
+            <p>Trò chơi không chủ ý thu thập thông tin cá nhân của bất kỳ ai, kể cả trẻ em. Vì không thu thập dữ liệu cá nhân, chúng tôi không có gì để chia sẻ hay bán.</p>
+
+            <h2>7. Thay Đổi Đối Với Chính Sách Này</h2>
+            <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian. Bạn nên xem lại trang này định kỳ để nắm các thay đổi. Thay đổi có hiệu lực ngay khi được đăng trên trang này.</p>
+
+            <h2>8. Liên Hệ Với Chúng Tôi</h2>
+            <p>Nếu bạn có câu hỏi hoặc góp ý về Chính sách Bảo mật này, đừng ngần ngại liên hệ tại: <strong>nghiadoan2901@gmail.com</strong></p>
+        </div>
+
+        <footer>
+            &copy; 2026 Inkfall Patrol. Developed by D.H.N.
+        </footer>
+    </div>
+
+    <script>
+        function switchLanguage(langCode) {
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.lang === langCode);
+            });
+            document.querySelectorAll('.lang-content').forEach(function (content) {
+                content.classList.toggle('active', content.id === 'content-' + langCode);
+            });
+            document.documentElement.lang = langCode;
+        }
+
+        // Auto-detect browser language on load: Vietnamese if the browser prefers it, otherwise English
+        window.addEventListener('DOMContentLoaded', function () {
+            var userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            switchLanguage(userLang.indexOf('vi') === 0 ? 'vi' : 'en');
+        });
+    </script>
+</body>
+</html>
